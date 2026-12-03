@@ -150,9 +150,6 @@ const Index = () => {
               Auto<span className="text-primary">Drive</span>
             </span>
           </div>
-          <p className="text-sm text-muted-foreground">
-            © 2024 AutoDrive — Tous droits réservés
-          </p>
           <div className="flex gap-6 text-sm text-muted-foreground">
             <a href="#" className="hover:text-primary transition-colors">Mentions légales</a>
             <a href="#" className="hover:text-primary transition-colors">Politique de confidentialité</a>
