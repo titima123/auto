@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+/* =====================================================
+   AUTOMOTIVE E-COMMERCE — DESIGN SYSTEM
+   Dark charcoal + electric orange + chrome silver
+   ===================================================== */
+
+@layer base {
+  :root {
+    /* Core surfaces */
+    --background: 240 15% 5%;
+    --foreground: 210 20% 92%;
+
+    --card: 240 12% 8%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 240 12% 9%;
+    --popover-foreground: 210 20% 92%;
+
+    /* Brand: Electric Orange */
+    --primary: 25 95% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Surface 2 */
+    --secondary: 240 10% 12%;
+    --secondary-foreground: 210 15% 75%;
+
+    /* Muted */
+    --muted: 240 10% 14%;
+    --muted-foreground: 215 15% 52%;
+
+    /* Accent (chrome silver) */
+    --accent: 220 10% 22%;
+    --accent-foreground: 210 20% 92%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 8% 14%;
+    --input: 240 10% 12%;
+    --ring: 25 95% 53%;
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --surface-1: 240 15% 5%;
+    --surface-2: 240 12% 8%;
+    --surface-3: 240 10% 12%;
+    --surface-glass: 240 12% 8% / 0.7;
+    --orange: 25 95% 53%;
+    --orange-glow: 25 95% 63%;
+    --chrome: 220 10% 70%;
+    --chrome-dark: 220 10% 35%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(240 15% 3%) 0%, hsl(240 12% 8%) 50%, hsl(25 30% 8%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(240 12% 9%), hsl(240 10% 6%));
+    --gradient-orange: linear-gradient(135deg, hsl(25 95% 53%), hsl(35 90% 55%));
+    --gradient-orange-glow: linear-gradient(135deg, hsl(25 95% 53%) 0%, hsl(20 90% 45%) 100%);
+
+    /* Shadows */
+    --shadow-card: 0 4px 24px -4px hsl(0 0% 0% / 0.6);
+    --shadow-orange: 0 0 32px -4px hsl(25 95% 53% / 0.5);
+    --shadow-orange-sm: 0 4px 16px -4px hsl(25 95% 53% / 0.4);
+
+    /* Sidebar (keep standard) */
+    --sidebar-background: 240 12% 7%;
+    --sidebar-foreground: 210 15% 75%;
+    --sidebar-primary: 25 95% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 10% 12%;
+    --sidebar-accent-foreground: 210 20% 92%;
+    --sidebar-border: 240 8% 14%;
+    --sidebar-ring: 25 95% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer components {
+  /* --- Navigation --- */
+  .nav-glass {
+    background: hsl(var(--surface-glass));
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid hsl(var(--border));
+  }
+
+  /* --- Hero --- */
+  .hero-overlay {
+    background: linear-gradient(
+      to right,
+      hsl(240 15% 4% / 0.97) 0%,
+      hsl(240 15% 4% / 0.85) 40%,
+      hsl(240 15% 4% / 0.3) 70%,
+      transparent 100%
+    );
+  }
+
+  /* --- Car Card --- */
+  .car-card {
+    background: var(--gradient-card);
+    border: 1px solid hsl(var(--border));
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .car-card:hover {
+    border-color: hsl(var(--orange) / 0.5);
+    box-shadow: var(--shadow-card), var(--shadow-orange);
+    transform: translateY(-4px);
+  }
+
+  .car-card:hover .car-image {
+    transform: scale(1.05);
+  }
+
+  .car-image {
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* --- Orange accent line --- */
+  .accent-line {
+    width: 48px;
+    height: 3px;
+    background: var(--gradient-orange);
+    border-radius: 2px;
+  }
+
+  /* --- Badge brand --- */
+  .brand-badge {
+    background: hsl(var(--accent));
+    color: hsl(var(--chrome));
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+  }
+
+  /* --- Price text --- */
+  .price-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    color: hsl(var(--orange));
+  }
+
+  /* --- Cart drawer --- */
+  .cart-drawer {
+    background: hsl(var(--surface-2));
+    border-left: 1px solid hsl(var(--border));
+  }
+
+  /* --- Filter chip --- */
+  .filter-chip {
+    background: hsl(var(--surface-3));
+    border: 1px solid hsl(var(--border));
+    color: hsl(var(--muted-foreground));
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    padding: 0.4rem 1rem;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-chip:hover,
+  .filter-chip.active {
+    background: hsl(var(--orange));
+    border-color: hsl(var(--orange));
+    color: hsl(0 0% 100%);
+  }
+
+  /* --- Scrollbar --- */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--surface-2));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--accent));
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--orange));
+  }
+
+  /* --- Animations --- */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  @keyframes pulse-orange {
+    0%, 100% { box-shadow: 0 0 0 0 hsl(var(--orange) / 0.4); }
+    50%       { box-shadow: 0 0 0 8px hsl(var(--orange) / 0); }
+  }
+
+  .animate-fade-up {
+    animation: fadeInUp 0.6s ease both;
+  }
+  .animate-fade-up-delay-1 { animation-delay: 0.1s; }
+  .animate-fade-up-delay-2 { animation-delay: 0.2s; }
+  .animate-fade-up-delay-3 { animation-delay: 0.3s; }
+
+  .pulse-orange {
+    animation: pulse-orange 2s infinite;
+  }
+}
