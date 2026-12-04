@@ -57,3 +57,28 @@ You can customize the design, colors, content, images, and products to match you
 Thank you for purchasing AutoDrive!
 
 For questions or technical support, please contact the seller through Gumroad.
+
+
+
+## WhatsApp Number Customization
+
+AutoDrive includes WhatsApp contact functionality.
+
+You can easily replace the default WhatsApp number with your own number.
+
+### How to change the WhatsApp number
+
+1. Open the project in your code editor.
+2. Search for the existing WhatsApp number in the source code.
+3. Replace it with your own WhatsApp number.
+4. Use the international format without spaces or the `+` symbol.
+
+Example:
+
+```javascript
+const whatsappNumber = "212600000000";
+```
+
+Replace the example number with your own WhatsApp number.
+
+**Important:** Make sure to update all WhatsApp contact links if the number is used in multiple files.

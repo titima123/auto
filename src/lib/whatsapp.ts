@@ -1,6 +1,6 @@
 import { CartItem } from "@/hooks/useCart";
 
-export const WHATSAPP_PHONE = "212621362072";
+export const WHATSAPP_PHONE = "21261111";
 
 interface OrderDetails {
   firstName: string;
